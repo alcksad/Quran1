@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a5c1a">
+<title>خطة القرآن</title>
+<style>
+/* ==================== FONTS @FONT-FACE ==================== */
+@font-face {
+  font-family: 'Amiri';
+  src: url('amiri-v30-arabic_latin-regular.woff2') format('woff2'),
+       url('amiri-v30-arabic_latin-regular.woff') format('woff'),
+       url('amiri-v30-arabic_latin-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  src: url('amiri-v30-arabic_latin-700.woff2') format('woff2'),
+       url('amiri-v30-arabic_latin-700.woff') format('woff'),
+       url('amiri-v30-arabic_latin-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('cairo-v31-arabic_latin-regular.woff2') format('woff2'),
+       url('cairo-v31-arabic_latin-regular.woff') format('woff'),
+       url('cairo-v31-arabic_latin-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('cairo-v31-arabic_latin-600.woff2') format('woff2'),
+       url('cairo-v31-arabic_latin-600.woff') format('woff'),
+       url('cairo-v31-arabic_latin-600.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('cairo-v31-arabic_latin-700.woff2') format('woff2'),
+       url('cairo-v31-arabic_latin-700.woff') format('woff'),
+       url('cairo-v31-arabic_latin-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ==================== COLORS & VARIABLES ==================== */
+:root {
+  --green-dark: #1a5c1a;
+  --green-mid: #2e7d32;
+  --green-light: #a5d6a7;
+  --gold: #c8a00a;
+  --gold-light: #fff9c4;
+  --bg: #f5f0e8;
+  --white: #ffffff;
+  --gray: #e0e0e0;
+  --text: #1a1a1a;
+  --border: #c8b89a;
+  --blue-light: #bbdefb;
+  --blue-mid: #1565c0;
+  --purple-light: #e1bee7;
+  --purple-mid: #6a1b9a;
+  --orange-light: #ffe0b2;
+  --orange-mid: #e65100;
+  --red-light: #ffcdd2;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Cairo', 'Amiri', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: linear-gradient(135deg, #1a3a1a 0%, var(--green-dark) 50%, #2e5c2e 100%);
+  color: white;
+  padding: 12px 16px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+
+header h1 { 
+  font-size: 1.3rem; 
+  font-weight: 700; 
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+header p { 
+  font-size: 0.8rem; 
+  opacity: 0.85; 
+  margin-top: 2px;
+  margin: 0;
+}
+
+.basmala { 
+  font-family: 'Amiri', serif; 
+  font-size: 1.1rem; 
+  color: var(--gold); 
+  margin-bottom: 2px;
+}
+
+.container { 
+  max-width: 100%;
+  margin: 0;
+  padding: 8px;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Controls */
+.controls-bar {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.controls-bar label { 
+  font-size: 0.85rem; 
+  font-weight: 600; 
+  color: var(--green-dark);
+  min-width: 70px;
+}
+
+.controls-bar input[type="date"] {
+  padding: 6px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  background: var(--bg);
+  cursor: pointer;
+  outline: none;
+  flex: 1;
+  min-width: 120px;
+}
+
+.controls-bar input[type="date"]:focus { border-color: var(--green-mid); }
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-primary { background: var(--green-dark); color: white; }
+.btn-primary:hover { background: var(--green-mid); }
+.btn-secondary { background: var(--gold); color: white; }
+.btn-secondary:hover { background: #b8900a; }
+.btn-outline { background: white; color: var(--green-dark); border: 1.5px solid var(--green-dark); }
+.btn-outline:hover { background: var(--green-light); }
+
+/* Progress */
+.progress-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 8px 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.progress-title { 
+  font-size: 0.85rem; 
+  font-weight: 700; 
+  color: var(--green-dark); 
+  margin-bottom: 8px;
+}
+
+.stats-row { 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 6px; 
+  margin-bottom: 8px;
+}
+
+.stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.stat-num { 
+  font-size: 1.2rem; 
+  font-weight: 700; 
+  color: var(--green-dark);
+}
+
+.stat-label { 
+  font-size: 0.7rem; 
+  color: #555; 
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.progress-bar-wrap { 
+  background: var(--gray); 
+  border-radius: 15px; 
+  height: 16px; 
+  overflow: hidden; 
+  margin-top: 6px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-dark), var(--green-mid), #66bb6a);
+  border-radius: 15px;
+  transition: width 0.5s;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  color: white; 
+  font-size: 0.65rem; 
+  font-weight: 700;
+}
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--green-dark);
+  color: white;
+  border-radius: 8px;
+  padding: 8px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav-bar .nav-btn {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  flex: 1;
+  min-width: 80px;
+}
+
+.nav-bar .nav-btn:hover { background: rgba(255,255,255,0.3); }
+
+.nav-bar .month-label { 
+  font-size: 0.95rem; 
+  font-weight: 700; 
+  text-align: center;
+  flex: 2;
+  min-width: 120px;
+}
+
+.nav-bar .year-select {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  outline: none;
+  flex: 1;
+  min-width: 70px;
+}
+
+.nav-bar .year-select option { background: var(--green-dark); color: white; }
+
+/* Month summary banner */
+.month-summary {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  border: 1px solid var(--green-light);
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.month-summary span { 
+  color: var(--green-dark); 
+  font-weight: 600;
+}
+
+/* Table */
+.schedule-wrap {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: auto;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+thead tr {
+  background: linear-gradient(135deg, var(--green-dark), #2e7d32);
+  color: white;
+}
+
+thead th {
+  padding: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  border-left: 1px solid rgba(255,255,255,0.15);
+  white-space: nowrap;
+}
+
+thead th:last-child { border-left: none; }
+
+tbody tr {
+  border-bottom: 1px solid #f0e8d8;
+  transition: background 0.15s;
+}
+
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { filter: brightness(0.97); }
+
+/* Row types */
+tr.row-friday {
+  background: #f8f8f8 !important;
+  opacity: 0.65;
+}
+
+tr.row-normal { background: #ffffff; }
+tr.row-monthly { background: #fffde7; }
+tr.row-quarterly { background: #e8f5e9; }
+tr.row-annual { background: #e3f2fd; }
+tr.row-complete { background: #f3e5f5; }
+
+td {
+  padding: 6px;
+  font-size: 0.78rem;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.td-date { 
+  min-width: 90px; 
+  text-align: right;
+  padding-right: 8px;
+}
+
+.date-day { 
+  font-weight: 700; 
+  color: var(--green-dark); 
+  font-size: 0.8rem;
+}
+
+.date-full { 
+  font-size: 0.7rem; 
+  color: #666; 
+  margin-top: 1px;
+}
+
+.td-type { min-width: 65px; }
+
+.type-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 15px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-normal { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+.badge-monthly { background: #fff8e1; color: #e65100; border: 1px solid #ffcc80; }
+.badge-quarterly { background: #e0f2f1; color: #004d40; border: 1px solid #80cbc4; }
+.badge-annual { background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; }
+.badge-friday { background: #f5f5f5; color: #757575; border: 1px solid #e0e0e0; }
+.badge-complete { background: #f3e5f5; color: #4a148c; border: 1px solid #ce93d8; }
+
+.td-activities { 
+  text-align: right;
+  padding-right: 8px;
+}
+
+.tasks-list { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 3px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.task-memorize {
+  background: #fff9c4;
+  border: 1px solid #f9a825;
+}
+
+.task-review-daily {
+  background: #e8f5e9;
+  border: 1px solid #66bb6a;
+}
+
+.task-review-monthly {
+  background: #fff3e0;
+  border: 1px solid #ffb74d;
+}
+
+.task-review-quarterly {
+  background: #e0f2f1;
+  border: 1px solid #4db6ac;
+}
+
+.task-review-annual {
+  background: #e8eaf6;
+  border: 1px solid #7986cb;
+}
+
+.task-complete {
+  background: #f3e5f5;
+  border: 1px solid #ba68c8;
+}
+
+.task-friday {
+  color: #9e9e9e;
+  font-style: italic;
+  font-size: 0.73rem;
+  padding: 2px 6px;
+}
+
+/* Checkbox */
+.cb-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+input[type="checkbox"].task-cb {
+  width: 15px; 
+  height: 15px;
+  cursor: pointer;
+  accent-color: var(--green-dark);
+  flex-shrink: 0;
+}
+
+input[type="checkbox"].task-cb:checked + .task-text {
+  text-decoration: line-through;
+  color: #9e9e9e;
+}
+
+.task-text { 
+  flex: 1;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.page-badge {
+  background: var(--green-dark);
+  color: white;
+  padding: 1px 5px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.page-badge.review-badge { background: #388e3c; }
+.page-badge.monthly-badge { background: var(--orange-mid); }
+.page-badge.quarterly-badge { background: #00695c; }
+.page-badge.annual-badge { background: var(--blue-mid); }
+.page-badge.complete-badge { background: var(--purple-mid); }
+
+/* Page Grid Tab */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 0 0;
+}
+
+.tab-btn {
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: #e8e0d0;
+  color: #555;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.15s;
+  flex: 1;
+}
+
+.tab-btn.active {
+  background: var(--green-dark);
+  color: white;
+  border-color: var(--green-dark);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.tab-wrap {
+  background: white;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Page Grid */
+.grid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gl-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+}
+
+.gl-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+  flex-shrink: 0;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+  gap: 3px;
+}
+
+.page-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  border: 1px solid #ddd;
+  font-size: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  min-height: 32px;
+}
+
+.page-cell:hover { 
+  transform: scale(1.05); 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.page-cell.not-memorized { background: #f5f5f5; color: #999; }
+.page-cell.memorized { background: #fff9c4; color: #f9a825; border-color: #ffcc80; }
+.page-cell.memorized-reviewed { background: #c8e6c9; color: #1b5e20; border-color: #66bb6a; }
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 15px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.legend-dot { 
+  width: 10px; 
+  height: 10px; 
+  border-radius: 50%; 
+  flex-shrink: 0;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 600px) {
+  header h1 { font-size: 1.1rem; }
+  header p { font-size: 0.75rem; }
+  .basmala { font-size: 1rem; }
+  
+  .controls-bar {
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .controls-bar label {
+    width: 100%;
+    text-align: right;
+  }
+  
+  .controls-bar input[type="date"],
+  .controls-bar button {
+    width: 100%;
+  }
+  
+  .btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+  
+  .nav-bar {
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .nav-bar .nav-btn {
+    width: 100%;
+  }
+  
+  .nav-bar .month-label {
+    width: 100%;
+    flex: auto;
+  }
+  
+  .nav-bar .year-select {
+    width: 100%;
+  }
+  
+  table {
+    font-size: 0.75rem;
+  }
+  
+  td {
+    padding: 5px 4px;
+  }
+  
+  .td-date {
+    min-width: 80px;
+    padding-right: 4px;
+  }
+  
+  .td-type {
+    min-width: 60px;
+  }
+  
+  .type-badge {
+    padding: 2px 6px;
+    font-size: 0.65rem;
+  }
+  
+  .task-item {
+    font-size: 0.7rem;
+    padding: 2px 4px;
+    gap: 2px;
+  }
+  
+  .page-grid {
+    grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+    gap: 2px;
+  }
+  
+  .page-cell {
+    min-height: 28px;
+    font-size: 0.55rem;
+  }
+  
+  .tab-wrap {
+    max-height: 50vh;
+    padding: 8px;
+  }
+  
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .stat-box {
+    min-width: auto;
+    padding: 6px;
+  }
+  
+  .stat-num {
+    font-size: 1rem;
+  }
+  
+  .stat-label {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 6px;
+  }
+  
+  .controls-bar,
+  .progress-card,
+  .nav-bar {
+    margin: 6px 0;
+    padding: 8px;
+  }
+  
+  header {
+    padding: 10px 8px;
+  }
+  
+  header h1 {
+    font-size: 1rem;
+  }
+  
+  .basmala {
+    font-size: 0.95rem;
+  }
+  
+  table {
+    font-size: 0.7rem;
+  }
+  
+  .page-grid {
+    grid-template-columns: repeat(auto-fill, minmax(24px, 1fr));
+    gap: 1px;
+  }
+  
+  .page-cell {
+    min-height: 24px;
+    font-size: 0.5rem;
+  }
+  
+  .btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Landscape Mode */
+@media (orientation: landscape) and (max-height: 500px) {
+  header {
+    padding: 8px 12px;
+  }
+  
+  header h1 {
+    font-size: 1rem;
+    margin: 0;
+  }
+  
+  header p {
+    display: none;
+  }
+  
+  .basmala {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+  
+  .container {
+    padding: 6px;
+  }
+  
+  .controls-bar {
+    margin: 4px 0;
+    padding: 6px;
+  }
+  
+  .progress-card {
+    margin: 4px 0;
+    padding: 6px;
+  }
+  
+  .nav-bar {
+    margin: 4px 0;
+    padding: 6px;
+  }
+  
+  .tab-wrap {
+    max-height: 35vh;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="basmala">بسم الله الرحمن الرحيم</div>
+  <h1>خطة القرآن</h1>
+  <p>حفظ ومراجعة في 3 سنوات</p>
+</header>
+
+<div class="container">
+  
+  <!-- Controls -->
+  <div class="controls-bar">
+    <label for="startDate">تاريخ البدء:</label>
+    <input type="date" id="startDate" value="2024-01-01">
+    <button class="btn btn-primary" onclick="regenerate()">إنشاء</button>
+    <button class="btn btn-secondary" onclick="resetProgress()">مسح</button>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-card">
+    <div class="progress-title">📊 التقدم</div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width: 0%;">0%</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="prevMonth()">← السابق</button>
+    <div class="month-label" id="monthLabel">يناير 2024</div>
+    <button class="nav-btn" onclick="nextMonth()">التالي →</button>
+    <select class="year-select" id="yearSelect" onchange="changeYear()"></select>
+  </div>
+
+  <!-- Month Summary -->
+  <div class="month-summary" id="monthSummary"></div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('schedule')">الجدول</button>
+    <button class="tab-btn" onclick="switchTab('grid')">الشبكة</button>
+  </div>
+
+  <!-- Schedule Tab -->
+  <div id="tab-schedule" class="tab-content active">
+    <div class="tab-wrap">
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#fff9c4;border:1px solid #ffcc80;"></div> حفظ</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e8f5e9;border:1px solid #66bb6a;"></div> مراجعة</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#fff8e1;border:1px solid #ffcc80;"></div> شهري</div>
+      </div>
+      <div class="schedule-wrap">
+        <table id="scheduleTable">
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>النوع</th>
+              <th>المهام</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid Tab -->
+  <div id="tab-grid" class="tab-content">
+    <div class="tab-wrap">
+      <div class="grid-legend">
+        <div class="gl-item"><div class="gl-swatch" style="background:#f5f5f5;"></div> لم يُحفظ</div>
+        <div class="gl-item"><div class="gl-swatch" style="background:#fff9c4;border-color:#ffcc80;"></div> محفوظ</div>
+        <div class="gl-item"><div class="gl-swatch" style="background:#c8e6c9;border-color:#66bb6a;"></div> مراجع</div>
+      </div>
+      <div class="page-grid" id="pageGrid"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== CONFIG ====================
+const TOTAL_PAGES = 604;
+const DAYS_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+let schedule = [];
+let currentViewYear = 0;
+let currentViewMonth = 0;
+let monthList = [];
+
+// ==================== HELPERS ====================
+function getKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function getMonthKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+
+function cloneDate(d) { return new Date(d.getTime()); }
+
+function getLastNWorkingDaysOfMonth(year, month, n) {
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  const result = [];
+  for (let d = lastDay; d >= 1 && result.length < n; d--) {
+    if (new Date(year, month, d).getDay() !== 5) result.unshift(d);
+  }
+  return result;
+}
+
+function getFirstNWorkingDaysOfMonth(year, month, n) {
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  const result = [];
+  for (let d = 1; d <= lastDay && result.length < n; d++) {
+    if (new Date(year, month, d).getDay() !== 5) result.push(d);
+  }
+  return result;
+}
+
+function buildSpecialDays(startYear, endYear) {
+  const monthly  = new Set();
+  const quarterly = new Set();
+  const annual   = new Set();
+
+  for (let year = startYear; year <= endYear + 1; year++) {
+    for (let month = 0; month < 12; month++) {
+      getLastNWorkingDaysOfMonth(year, month, 2).forEach(d => {
+        monthly.add(getKey(new Date(year, month, d)));
+      });
+      if (month === 11) {
+        for (let d = 18; d <= 31; d++) {
+          const date = new Date(year, 11, d);
+          if (date.getDay() !== 5) {
+            const k = getKey(date);
+            annual.add(k);
+            monthly.delete(k);
+          }
+        }
+      }
+      if (month === 3 || month === 6 || month === 9) {
+        getFirstNWorkingDaysOfMonth(year, month, 3).forEach(d => {
+          const k = getKey(new Date(year, month, d));
+          quarterly.add(k);
+          monthly.delete(k);
+        });
+      }
+    }
+  }
+  return { monthly, quarterly, annual };
+}
+
+// ==================== SCHEDULE GENERATION ====================
+function generateSchedule(startDateStr) {
+  const startDate = new Date(startDateStr);
+  while (startDate.getDay() === 5) startDate.setDate(startDate.getDate() + 1);
+
+  const endDate = cloneDate(startDate);
+  endDate.setFullYear(endDate.getFullYear() + 3);
+  endDate.setMonth(endDate.getMonth() + 2);
+
+  const { monthly, quarterly, annual } = buildSpecialDays(
+    startDate.getFullYear(), endDate.getFullYear()
+  );
+
+  const sortedQ = [...quarterly].sort();
+  const qGroups = [];
+  for (let i = 0; i < sortedQ.length; i += 3) {
+    qGroups.push(sortedQ.slice(i, i + 3));
+  }
+  const quarterlyInfo = {};
+  let qCursor = 1;
+  qGroups.forEach((group) => {
+    const blockEnd = Math.min(qCursor + 62, TOTAL_PAGES);
+    const pagesInBlock = blockEnd - qCursor + 1;
+    const pagesPerDay = Math.ceil(pagesInBlock / group.length);
+    group.forEach((key, idx) => {
+      const pStart = qCursor + idx * pagesPerDay;
+      const pEnd   = Math.min(pStart + pagesPerDay - 1, blockEnd);
+      if (pStart <= TOTAL_PAGES) {
+        quarterlyInfo[key] = {
+          dayNum: idx + 1,
+          totalDays: group.length,
+          blockStart: qCursor,
+          blockEnd,
+          pages: Array.from({length: pEnd - pStart + 1}, (_,i) => pStart + i)
+        };
+      }
+    });
+    qCursor += 63;
+    if (qCursor > TOTAL_PAGES) qCursor = 1;
+  });
+
+  const result = [];
+  let nextPage = 1;
+  const memorizedByMonth = {};
+  const memorizedByYear  = {};
+
+  let date = cloneDate(startDate);
+  while (date <= endDate) {
+    const key      = getKey(date);
+    const dow      = date.getDay();
+    const monthKey = getMonthKey(date);
+    const yearKey  = String(date.getFullYear());
+
+    if (!memorizedByMonth[monthKey]) memorizedByMonth[monthKey] = [];
+    if (!memorizedByYear[yearKey])   memorizedByYear[yearKey]   = [];
+
+    const day = {
+      date: cloneDate(date),
+      key, dow,
+      dayName: DAYS_AR[dow],
+      isFriday: dow === 5,
+      type: 'friday',
+      memorizeTask: null,
+      reviewTask: null,
+      monthKey, yearKey
+    };
+
+    if (dow !== 5) {
+      if (annual.has(key)) {
+        day.type = 'annual';
+        const pages = [...(memorizedByYear[yearKey] || [])];
+        day.reviewTask = {
+          type: 'annual',
+          label: `مراجعة سنوية شاملة - الصفحات ${pages.length ? pages[0] : 0} – ${pages.length ? pages[pages.length-1] : 0}`,
+          pagesFrom: pages.length ? pages[0] : 0,
+          pagesTo:   pages.length ? pages[pages.length-1] : 0,
+          count: pages.length
+        };
+      } else if (quarterly.has(key) && quarterlyInfo[key]) {
+        day.type = 'quarterly';
+        const info = quarterlyInfo[key];
+        day.reviewTask = {
+          type: 'quarterly',
+          label: `مراجعة ربعية - اليوم ${info.dayNum}/${info.totalDays}`,
+          pagesFrom: info.pages[0],
+          pagesTo:   info.pages[info.pages.length-1],
+          count: info.pages.length
+        };
+      } else if (monthly.has(key)) {
+        day.type = 'monthly';
+        const pages = [...(memorizedByMonth[monthKey] || [])];
+        day.reviewTask = {
+          type: 'monthly',
+          label: `مراجعة شهرية الصفحات ${pages.length ? pages[0] : 0} – ${pages.length ? pages[pages.length-1] : 0}`,
+          pagesFrom: pages.length ? pages[0] : 0,
+          pagesTo:   pages.length ? pages[pages.length-1] : 0,
+          count: pages.length
+        };
+      } else if (nextPage <= TOTAL_PAGES) {
+        day.type = 'normal';
+        day.memorizeTask = { page: nextPage };
+        if (nextPage > 1) {
+          const rStart = Math.max(1, nextPage - 5);
+          const rEnd   = nextPage - 1;
+        day.reviewTask = {
+          type: 'daily',
+          label: rEnd === rStart
+            ? `مراجعة الصفحة ${rStart}`
+            : `مراجعة الصفحات ${rStart} – ${rEnd}`,
+          pagesFrom: rStart, pagesTo: rEnd,
+          count: rEnd - rStart + 1
+        };
+        }
+        memorizedByMonth[monthKey].push(nextPage);
+        memorizedByYear[yearKey].push(nextPage);
+        nextPage++;
+      } else {
+        day.type = 'complete';
+        day.reviewTask = {
+          type: 'complete',
+          label: '🎉 اكتمل الحفظ',
+          pagesFrom: 1, pagesTo: TOTAL_PAGES, count: TOTAL_PAGES
+        };
+      }
+    }
+
+    result.push(day);
+    date.setDate(date.getDate() + 1);
+  }
+
+  return result;
+}
+
+// ==================== STORAGE ====================
+function cbKey(dayKey, suffix) {
+  return `quran_cb_${dayKey}_${suffix}`;
+}
+
+function saveCb(key, val) {
+  try { localStorage.setItem(key, val ? '1' : '0'); } catch(e) {}
+}
+
+function loadCb(key) {
+  try { return localStorage.getItem(key) === '1'; } catch(e) { return false; }
+}
+
+function resetProgress() {
+  if (!confirm('مسح كل البيانات؟')) return;
+  try {
+    const keys = Object.keys(localStorage).filter(k => k.startsWith('quran_cb_'));
+    keys.forEach(k => localStorage.removeItem(k));
+  } catch(e) {}
+  renderCurrentMonth();
+  updateStats();
+  renderPageGrid();
+}
+
+// ==================== STATS ====================
+function updateStats() {
+  let memorized = 0, totalCbs = 0, checkedCbs = 0;
+
+  const pageMemorized = new Set();
+
+  schedule.forEach(day => {
+    if (day.isFriday) return;
+    if (day.memorizeTask) {
+      const k = cbKey(day.key, 'mem');
+      totalCbs++;
+      if (loadCb(k)) { checkedCbs++; pageMemorized.add(day.memorizeTask.page); }
+    }
+    if (day.reviewTask) {
+      const k = cbKey(day.key, 'rev');
+      totalCbs++;
+      if (loadCb(k)) checkedCbs++;
+    }
+  });
+
+  memorized = pageMemorized.size;
+  const pct = TOTAL_PAGES > 0 ? Math.round(memorized / TOTAL_PAGES * 100) : 0;
+  const cbPct = totalCbs > 0 ? Math.round(checkedCbs / totalCbs * 100) : 0;
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  let daysPassed = 0;
+  schedule.forEach(d => { if (!d.isFriday && d.date <= today) daysPassed++; });
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-box"><div class="stat-num">${memorized}</div><div class="stat-label">محفوظ</div></div>
+    <div class="stat-box"><div class="stat-num">${TOTAL_PAGES - memorized}</div><div class="stat-label">متبقي</div></div>
+    <div class="stat-box"><div class="stat-num">${pct}%</div><div class="stat-label">النسبة</div></div>
+    <div class="stat-box"><div class="stat-num">${checkedCbs}/${totalCbs}</div><div class="stat-label">مهام</div></div>
+    <div class="stat-box"><div class="stat-num">${cbPct}%</div><div class="stat-label">الإنجاز</div></div>
+    <div class="stat-box"><div class="stat-num">${daysPassed}</div><div class="stat-label">أيام</div></div>
+  `;
+  const fill = document.getElementById('progressFill');
+  fill.style.width = pct + '%';
+  fill.textContent = pct + '%';
+}
+
+// ==================== RENDER ====================
+function buildMonthList() {
+  monthList = [];
+  const seen = new Set();
+  schedule.forEach(day => {
+    const key = day.monthKey;
+    if (!seen.has(key)) {
+      seen.add(key);
+      monthList.push({ year: day.yearKey, month: day.date.getMonth() });
+    }
+  });
+}
+
+function renderCurrentMonth() {
+  const daysInMonth = schedule.filter(d => d.monthKey === `${currentViewYear}-${String(currentViewMonth+1).padStart(2,'0')}`);
+  
+  let html = '';
+  let memorizedInMonth = 0;
+  let totalTasksInMonth = 0;
+
+  daysInMonth.forEach(day => {
+    if (day.memorizeTask) {
+      const k = cbKey(day.key, 'mem');
+      if (loadCb(k)) memorizedInMonth++;
+      totalTasksInMonth++;
+    }
+  });
+
+  document.getElementById('monthSummary').innerHTML = `
+    <span>📅 ${MONTHS_AR[currentViewMonth]} ${currentViewYear}</span>
+    <span>📖 ${memorizedInMonth}/${totalTasksInMonth}</span>
+  `;
+
+  daysInMonth.forEach(day => {
+    const rowClass = day.isFriday ? 'row-friday' : `row-${day.type}`;
+    const typeClass = day.isFriday ? 'badge-friday' : `badge-${day.type}`;
+    
+    const dateStr = `${day.date.getDate()} ${MONTHS_AR[day.date.getMonth()]}`;
+    const typeLabel = day.isFriday ? 'عطلة' : (day.type === 'normal' ? 'حفظ' : day.type === 'monthly' ? 'شهري' : day.type === 'quarterly' ? 'ربعي' : day.type === 'annual' ? 'سنوي' : 'اكتمل');
+    
+    let tasksHtml = '';
+    if (day.isFriday) {
+      tasksHtml = '<div class="task-friday">راحة</div>';
+    } else {
+      if (day.memorizeTask) {
+        const k = cbKey(day.key, 'mem');
+        const checked = loadCb(k);
+        tasksHtml += `
+          <div class="task-item task-memorize">
+            <div class="cb-wrap">
+              <input type="checkbox" class="task-cb" ${checked ? 'checked' : ''} onchange="saveCb('${k}', this.checked); updateStats(); renderPageGrid();">
+              <span class="task-text">حفظ الصفحة ${day.memorizeTask.page}</span>
+            </div>
+            <span class="page-badge">${day.memorizeTask.page}</span>
+          </div>
+        `;
+      }
+      if (day.reviewTask) {
+        const k = cbKey(day.key, 'rev');
+        const checked = loadCb(k);
+        const badgeClass = day.reviewTask.type === 'daily' ? 'review-badge' : day.reviewTask.type === 'monthly' ? 'monthly-badge' : day.reviewTask.type === 'quarterly' ? 'quarterly-badge' : day.reviewTask.type === 'annual' ? 'annual-badge' : 'complete-badge';
+        let reviewLabel = day.reviewTask.label;
+        if (day.reviewTask.type === 'daily') {
+          reviewLabel = day.reviewTask.pagesFrom === day.reviewTask.pagesTo 
+            ? `مراجعة الصفحة ${day.reviewTask.pagesFrom}` 
+            : `مراجعة الصفحات ${day.reviewTask.pagesFrom} – ${day.reviewTask.pagesTo}`;
+        }
+        tasksHtml += `
+          <div class="task-item task-review-${day.reviewTask.type}">
+            <div class="cb-wrap">
+              <input type="checkbox" class="task-cb" ${checked ? 'checked' : ''} onchange="saveCb('${k}', this.checked); updateStats();">
+              <span class="task-text">${reviewLabel}</span>
+            </div>
+            <span class="page-badge ${badgeClass}">${day.reviewTask.pagesFrom}-${day.reviewTask.pagesTo}</span>
+          </div>
+        `;
+      }
+    }
+
+    html += `
+      <tr class="${rowClass}">
+        <td class="td-date">
+          <div class="date-day">${day.dayName}</div>
+          <div class="date-full">${dateStr}</div>
+        </td>
+        <td class="td-type"><span class="type-badge ${typeClass}">${typeLabel}</span></td>
+        <td class="td-activities"><div class="tasks-list">${tasksHtml}</div></td>
+      </tr>
+    `;
+  });
+
+  document.getElementById('scheduleBody').innerHTML = html;
+}
+
+function renderPageGrid() {
+  let html = '';
+  const pageMemorized = new Set();
+  const pageReviewed = new Set();
+
+  schedule.forEach(day => {
+    if (day.memorizeTask && loadCb(cbKey(day.key, 'mem'))) {
+      pageMemorized.add(day.memorizeTask.page);
+    }
+    if (day.reviewTask && loadCb(cbKey(day.key, 'rev'))) {
+      pageReviewed.add(day.memorizeTask?.page || 0);
+    }
+  });
+
+  for (let p = 1; p <= TOTAL_PAGES; p++) {
+    const isMem = pageMemorized.has(p);
+    const isRev = pageReviewed.has(p);
+    const cellClass = isMem && isRev ? 'memorized-reviewed' : isMem ? 'memorized' : 'not-memorized';
+    html += `<div class="page-cell ${cellClass}" title="ص${p}">${p}</div>`;
+  }
+
+  document.getElementById('pageGrid').innerHTML = html;
+}
+
+function prevMonth() {
+  const idx = monthList.findIndex(m => m.year === currentViewYear && m.month === currentViewMonth);
+  if (idx > 0) {
+    currentViewYear = monthList[idx - 1].year;
+    currentViewMonth = monthList[idx - 1].month;
+    document.getElementById('monthLabel').textContent = MONTHS_AR[currentViewMonth] + ' ' + currentViewYear;
+    renderCurrentMonth();
+  }
+}
+
+function nextMonth() {
+  const idx = monthList.findIndex(m => m.year === currentViewYear && m.month === currentViewMonth);
+  if (idx < monthList.length - 1) {
+    currentViewYear = monthList[idx + 1].year;
+    currentViewMonth = monthList[idx + 1].month;
+    document.getElementById('monthLabel').textContent = MONTHS_AR[currentViewMonth] + ' ' + currentViewYear;
+    renderCurrentMonth();
+  }
+}
+
+function buildYearSelect() {
+  const years = [...new Set(monthList.map(m => m.year))].sort();
+  let html = '';
+  years.forEach(y => {
+    html += `<option value="${y}" ${y === currentViewYear ? 'selected' : ''}>${y}</option>`;
+  });
+  document.getElementById('yearSelect').innerHTML = html;
+}
+
+function changeYear() {
+  const year = document.getElementById('yearSelect').value;
+  const idx = monthList.findIndex(m => m.year === year);
+  if (idx >= 0) {
+    currentViewYear = monthList[idx].year;
+    currentViewMonth = monthList[idx].month;
+    document.getElementById('monthLabel').textContent = MONTHS_AR[currentViewMonth] + ' ' + currentViewYear;
+    renderCurrentMonth();
+  }
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  
+  const btn = event.target;
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'grid') renderPageGrid();
+}
+
+// ==================== INIT ====================
+function regenerate() {
+  const val = document.getElementById('startDate').value;
+  if (!val) { alert('الرجاء تحديد تاريخ البدء'); return; }
+  schedule = generateSchedule(val);
+  buildMonthList();
+  if (monthList.length) {
+    currentViewYear  = monthList[0].year;
+    currentViewMonth = monthList[0].month;
+  }
+  document.getElementById('monthLabel').textContent = MONTHS_AR[currentViewMonth] + ' ' + currentViewYear;
+  buildYearSelect();
+  renderCurrentMonth();
+  updateStats();
+  renderPageGrid();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  regenerate();
+});
+</script>
+
+</body>
+</html>
